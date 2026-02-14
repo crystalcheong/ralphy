@@ -13,6 +13,7 @@ landing/bun.lock
 
 # Bun
 bun.lockb
+*.bun-build
 
 # Ralphy local config (used for testing)
 .ralphy/

@@ -54,11 +54,11 @@ export function buildPrompt(options: PromptOptions): string {
 	// Add rules if available
 	const rules = loadRules(workDir);
 	const codeChangeRules = [
-		"Keep changes focused and minimal. Do not refactor unrelated code.",
-		"One logical change per commit. If a task is too large, break it into subtasks.",
-		"Write concise code. Avoid over-engineering.",
-		"Don't leave dead code. Delete unused code completely.",
-		"Quality over speed. Small steps compound into big progress.",
+		// "Keep changes focused and minimal. Do not refactor unrelated code.",
+		// "One logical change per commit. If a task is too large, break it into subtasks.",
+		// "Write concise code. Avoid over-engineering.",
+		// "Don't leave dead code. Delete unused code completely.",
+		// "Quality over speed. Small steps compound into big progress.",
 		...rules,
 	];
 	if (codeChangeRules.length > 0) {
@@ -71,10 +71,11 @@ export function buildPrompt(options: PromptOptions): string {
 	// System boundaries come first to ensure they are prominently visible
 	const userBoundaries = loadBoundaries(workDir);
 	const systemBoundaries = [
-		prdFile || "the PRD file",
-		".ralphy/progress.txt",
-		".ralphy-worktrees",
-		".ralphy-sandboxes",
+		// prdFile || "the PRD file",
+		// ".ralphy/progress.txt",
+		".ralphy/AGENTS.md",
+		".ralphy/config.yaml",
+		".ralphy/plans/*.md",
 	];
 	const allBoundaries = [...systemBoundaries, ...userBoundaries];
 	parts.push(

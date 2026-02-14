@@ -6,6 +6,15 @@ import { type RalphyConfig, RalphyConfigSchema } from "./types.ts";
 export const RALPHY_DIR = ".ralphy";
 export const CONFIG_FILE = "config.yaml";
 export const PROGRESS_FILE = "progress.txt";
+export const AGENTS_FILE = "AGENTS.md";
+export const SKILLS_DIR = ".agents/skills";
+
+/**
+ * Get the full path to the agents directory
+ */
+export function getSkillsDir(workDir = process.cwd()): string {
+	return join(workDir, SKILLS_DIR);
+}
 
 /**
  * Get the full path to the ralphy directory
@@ -26,6 +35,13 @@ export function getConfigPath(workDir = process.cwd()): string {
  */
 export function getProgressPath(workDir = process.cwd()): string {
 	return join(workDir, RALPHY_DIR, PROGRESS_FILE);
+}
+
+/**
+ * Get the full path to the agents file
+ */
+export function getAgentsPath(workDir = process.cwd()): string {
+	return join(workDir, RALPHY_DIR, AGENTS_FILE);
 }
 
 /**

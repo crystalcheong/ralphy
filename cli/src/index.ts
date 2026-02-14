@@ -15,6 +15,8 @@ async function main(): Promise<void> {
 			initMode,
 			showConfig: showConfigMode,
 			addRule: rule,
+			// Add version flag
+			version: versionMode,
 		} = parseArgs(process.argv);
 
 		// Handle --init
@@ -32,6 +34,14 @@ async function main(): Promise<void> {
 		// Handle --add-rule
 		if (rule) {
 			await addRule(rule);
+			return;
+		}
+
+		// Handle --version
+		if (versionMode) {
+			// Print version and exit
+			const { showVersion } = await import("./cli/commands/version.ts");
+			showVersion();
 			return;
 		}
 

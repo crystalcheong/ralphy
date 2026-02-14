@@ -37,7 +37,7 @@ export async function rmRF(path: string): Promise<void> {
 
 			if (isLockError && i < retries - 1) {
 				// Wait with exponential backoff: 500, 1000, 2000, 4000...
-				const delay = 500 * Math.pow(2, i);
+				const delay = 500 * 2 ** i;
 				await new Promise((resolve) => setTimeout(resolve, delay));
 				continue;
 			}
@@ -251,8 +251,6 @@ export function verifySandboxIsolation(sandboxDir: string, symlinkDirs: string[]
 			try {
 				const stat = lstatSync(sandboxPath);
 				if (stat.isSymbolicLink()) {
-					// Good - it's a symlink
-					continue;
 				}
 			} catch {
 				// Error checking - assume not isolated

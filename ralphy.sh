@@ -16,8 +16,10 @@ VERSION="4.3.0"
 
 # Ralphy config directory
 RALPHY_DIR=".ralphy"
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROGRESS_FILE="$RALPHY_DIR/progress.txt"
 CONFIG_FILE="$RALPHY_DIR/config.yaml"
+AGENTS_FILE="$RALPHY_DIR/AGENTS.md"
 SINGLE_TASK=""
 INIT_MODE=false
 SHOW_CONFIG=false
@@ -198,6 +200,25 @@ init_ralphy_config() {
   # Get project name from directory or package.json
   project_name=$(basename "$PWD")
 
+  TARGET_SKILLS_DIR="$PWD/.agents/skills"  
+
+  # Symlink each skill into ~/.claude/skills
+  for skill_dir in "$REPO_DIR"/skills/*/; do
+      skill_name="$(basename "$skill_dir")"
+      target="$TARGET_SKILLS_DIR/$skill_name"
+
+      if [ -L "$target" ]; then
+          echo "  Updating symlink: $target"
+          rm "$target"
+      elif [ -e "$target" ]; then
+          echo "  Warning: $target already exists and is not a symlink, skipping"
+          continue
+      fi
+
+      ln -s "$skill_dir" "$target"
+      echo "  Linked skill: $skill_name -> $target"
+  done
+
   if [[ -f "package.json" ]]; then
     # Get name from package.json if available
     local pkg_name
@@ -312,7 +333,11 @@ commands:
 
 # Rules - instructions the AI MUST follow
 # These are injected into every prompt
-rules: []
+rules: 
+  - "ADHERE TO ${AGENTS_FILE} ABOVE ALL ELSE."
+  - "IMPORTANT: use ${TARGET_SKILLS_DIR}/ralphy-task/SKILL.md to guide your task execution."
+  - "BEFORE ANY OTHER ACTION, OUTPUT YOUR UNDERSTANDING OF ${AGENTS_FILE} AND YOUR RESPONSES TO THE QUESTIONS (if any)."
+
   # Examples:
   # - "Always use TypeScript strict mode"
   # - "Follow the error handling pattern in src/utils/errors.ts"
@@ -338,9 +363,19 @@ EOF
   echo "# Ralphy Progress Log" > "$PROGRESS_FILE"
   echo "" >> "$PROGRESS_FILE"
 
+  # Create AGENTS.md with detected values
+    cat > "$AGENTS_FILE" << EOF
+# PLANNING A SPEC
+REFER TO ${TARGET_SKILLS_DIR}/ralphy-spec/SKILL.md
+
+# WORKING ON A TASK
+REFER TO ${TARGET_SKILLS_DIR}/ralphy-task/SKILL.md
+EOF  
+
   log_success "Created $RALPHY_DIR/"
   echo ""
   echo "  ${CYAN}$CONFIG_FILE${RESET}   - Your rules and preferences"
+  echo "  ${CYAN}$AGENTS_FILE${RESET}   - Your agents and skills"
   echo "  ${CYAN}$PROGRESS_FILE${RESET} - Progress log (auto-updated)"
   echo ""
   echo "${BOLD}Next steps:${RESET}"
