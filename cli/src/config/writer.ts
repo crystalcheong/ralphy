@@ -29,8 +29,8 @@ commands:
 # These are injected into every prompt
 rules:
   - "ADHERE TO ${getAgentsPath()} ABOVE ALL ELSE."
-  - "IMPORTANT: use /Users/ccyq/Spaces/Sandbox/tally/.agents/skills/ralphy-task/SKILL.md to guide your task execution."
-  - "BEFORE ANY OTHER ACTION, OUTPUT YOUR UNDERSTANDING OF /Users/ccyq/Spaces/Sandbox/tally/.ralphy/AGENTS.md AND YOUR RESPONSES TO THE QUESTIONS (if any)."
+  - "IMPORTANT: use ${getSkillsDir()}/ralphy-task/SKILL.md to guide your task execution."
+  - "BEFORE ANY OTHER ACTION, OUTPUT YOUR UNDERSTANDING OF ${getAgentsPath()} AND YOUR RESPONSES TO THE QUESTIONS (if any)."
 
   # Examples:
   # - "Always use TypeScript strict mode"
@@ -167,6 +167,7 @@ function createAgentsContent(detected: ReturnType<typeof detectProject>): string
 # HARD RULES
 These rules are NON-NEGOTIABLE. Breaking any of these rules will result in immediate termination of the agent.
 - Do not install anything locally without explicit permission.	
+- Do NOT git push to the remote repository without explicit permission.	
 	
 # PLANNING A SPEC
 REFER TO ${getSkillsDir()}/ralphy-spec/SKILL.md

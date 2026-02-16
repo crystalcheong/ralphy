@@ -6,12 +6,12 @@ description: Describe what this skill does and when to use it. Include keywords 
 Grab a task fron the TASK_LIST and follow the instructions below to complete it.
 
 ## Variables
-BACKLOG_LIST = /Users/ccyq/Spaces/Sandbox/tally/.ralphy/backlog.json
+BACKLOG_LIST = RALPHY_DIR/backlog.json
 BACKLOG_BRANCH = backlog/<id> (where <id> is the "id" field in the backlog entry)
-PRD_DOC = /Users/ccyq/Spaces/Sandbox/tally/.ralphy/plans/<id>.prd.md (where <id> is the "id" field in the backlog entry)
-TASK_LIST = /Users/ccyq/Spaces/Sandbox/tally/.ralphy/plans/<id>.tasks.json (where <id> is the "id" field in the backlog entry)
+PRD_DOC = RALPHY_DIR/plans/<id>.prd.md (where <id> is the "id" field in the backlog entry)
+TASK_LIST = RALPHY_DIR/plans/<id>.tasks.json (where <id> is the "id" field in the backlog entry)
 TASK_BRANCH = task/<task_title> (where <task_title> is the "title" field in the task entry)
-PROGRESS_FILE = /Users/ccyq/Spaces/Sandbox/tally/.ralphy/progress.txt
+PROGRESS_FILE = RALPHY_DIR/progress.txt
 
 ## Definitions
 - ABORT IMMEDIATELY: Stop all current operations and exit the task branch without making any changes. Kill the agent here.

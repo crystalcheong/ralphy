@@ -6,9 +6,9 @@ description: Describe what this skill does and when to use it. Include keywords 
 Plan and draft a PRD and task breakdowns for ONE entry from the backlog.
 
 ## Variables
-BACKLOG_LIST = /Users/ccyq/Spaces/Sandbox/tally/.ralphy/backlog.json
-PRD_DOC = /Users/ccyq/Spaces/Sandbox/tally/.ralphy/plans/<id>.prd.md (where <id> is the "id" field in the backlog entry)
-TASK_LIST = /Users/ccyq/Spaces/Sandbox/tally/.ralphy/plans/<id>.tasks.json (where <id> is the "id" field in the backlog entry)
+BACKLOG_LIST = RALPHY_DIR/backlog.json
+PRD_DOC = RALPHY_DIR/plans/<id>.prd.md (where <id> is the "id" field in the backlog entry)
+TASK_LIST = RALPHY_DIR/plans/<id>.tasks.json (where <id> is the "id" field in the backlog entry)
 BACKLOG_BRANCH = backlog/<id> (where <id> is the "id" field in the backlog entry)
 
 ## Steps
